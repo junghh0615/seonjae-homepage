@@ -1,0 +1,75 @@
+{
+const C = window.CAMP, $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth';
+
+$$('[data-book]').forEach(a => { a.href = C.booking; a.target = '_blank'; a.rel = 'noopener'; });
+$$('[data-price]').forEach(e => e.textContent = C.price[e.dataset.price]);
+
+// 공지
+const now = new Date(), today = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
+const live = C.notices.filter(n => !n.until || n.until >= today);
+$('#notices').innerHTML = live.map(n => `<li><b>${n.title}</b><span>${n.text}</span>${n.call ? '<a href="tel:010-8663-0052">010-8663-0052</a>' : ''}</li>`).join('');
+$('#notices').hidden = !live.length;
+
+// 메뉴
+const burger = $('.burger'), nav = $('#nav');
+const menu = o => { nav.classList.toggle('open', o); burger.setAttribute('aria-expanded', o); burger.textContent = o ? '닫기' : '메뉴'; };
+burger.onclick = () => menu(!nav.classList.contains('open'));
+nav.onclick = e => { if (e.target.closest('a')) menu(false); };
+
+// 자리 배치도
+const range = (z, a, b) => Array.from({ length: b - a + 1 }, (_, i) => z + (a + i));
+const noCar = [...range('B', 3, 9), ...range('D', 1, 6)];
+const roof = [...range('A', 0, 5), 'B10', 'B11', 'B12', 'D7', 'D8', 'D9'];
+const size = id => {
+  const z = id[0], n = +id.slice(1);
+  if (z === 'A') return [10, 7];
+  if (z === 'C') return [13, 5.5];
+  if (z === 'D') return n < 7 ? [12, 5.5] : [10, 6];
+  return n < 3 ? [10, 5] : n === 3 ? [6, 5] : n < 10 ? [12, 5.5] : [10, 6];
+};
+const site = id => ({ size: size(id), car: !noCar.includes(id), roof: roof.includes(id), trailer: id[0] === 'A', online: !C.phoneOnly.includes(id) });
+const photo = { A: ['zone-a', 'A4 주변에서 본 A구역과 바다'], B: ['zone-b-sea', 'B8 앞에서 보이는 바다'], C: ['zone-c', 'C구역 입구와 나무 그늘'] };
+const tag = (id, tall) => `<button class="s${tall ? ' tall' : ''}${C.phoneOnly.includes(id) ? ' ph' : ''}" data-id="${id}" aria-pressed="false" aria-label="${id} 자리">${id}</button>`;
+const col = (ids, tall) => `<div class="col">${ids.map(i => tag(i, tall)).join('')}</div>`;
+const zone = (z, note, cols, tpl) => `<div class="zone"><h3>${z}구역 <small>${note}</small></h3><div class="cols" style="grid-template-columns:${tpl}">${cols}</div></div>`;
+$('#map').innerHTML =
+  zone('C', '13×5.5m', col(range('C', 1, 5)) + col(range('C', 6, 11)), '1fr 1fr') +
+  zone('D', '12×5.5m, 10×6m', col(range('D', 1, 6)) + col(range('D', 7, 9), 1), '1.3fr 1fr') +
+  '<div class="road">캠핑장 안길</div>' +
+  zone('A', '10×7m', `<div class="col">${tag('A0', 1)}<div class="bld">매점, 실내 개수대</div><div class="bld">샤워실, 화장실</div></div>` + col(range('A', 1, 3), 1) + `<div class="col"><div class="bld" style="min-height:78px">야외 개수대</div>${tag('A4', 1)}${tag('A5', 1)}</div>`, '1fr 1fr 1fr') +
+  zone('B', '6×5m~12×5.5m', col(range('B', 1, 3), 1) + col(range('B', 4, 9)) + col(range('B', 10, 12), 1), '1fr 1.3fr 1fr') +
+  '<div class="key"><span><i></i>온라인 예약</span><span><i class="w"></i>전화 문의</span></div>';
+
+const pick = (id, move) => {
+  const s = site(id), p = photo[id[0]], ok = v => `<dd${v ? '' : ' class="x"'}>${v ? '가능' : '불가'}</dd>`;
+  $$('.s').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id));
+  $('#info').innerHTML = (p ? `<img src="img/${p[0]}.webp" alt="${p[1]}" width="1263" height="947">` : '') +
+    `<div><span class="code">${id}</span><dl><div><dt>크기</dt><dd>${s.size.join('×')}m</dd></div><div><dt>차박</dt>${ok(s.car)}</div><div><dt>루프탑 텐트</dt>${ok(s.roof)}</div><div><dt>트레일러</dt>${ok(s.trailer)}</div></dl>` +
+    (s.online ? `<a class="btn" href="${C.booking}" target="_blank" rel="noopener">예약창 열기</a>` : '<p>온라인 예약 목록에 없는 자리입니다. 이용 가능 여부는 전화로 확인해 주세요.</p><a class="btn" href="tel:010-8663-0052">010-8663-0052</a>') + '</div>';
+  if (move && innerWidth <= 1020) $('#info').scrollIntoView({ block: 'center', behavior: calm });
+};
+$('#map').onclick = e => { const b = e.target.closest('.s'); if (b) pick(b.dataset.id, true); };
+$('.filters').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  $$('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  $$('.s').forEach(x => x.classList.toggle('off', b.dataset.f !== 'all' && !site(x.dataset.id)[b.dataset.f]));
+};
+pick('A3');
+
+// 풍경 사진
+const shots = [['night', '밤, 불 켜진 텐트들'], ['autumn-shore', '캠핑장 앞 바닷가 길'], ['zone-b7', 'B구역 나무 그늘'], ['seaside-road', '해 질 녘 바닷가 길'], ['sand-toy', '모래놀이터'], ['grove', '나무가 늘어선 자리'], ['willow', '나무 사이 자리'], ['zone-b5', '바다가 보이는 B5 주변']];
+const strip = $('#strip'), lb = $('#lb');
+strip.innerHTML = shots.map(([f, t]) => `<button data-t="${t}"><img src="img/${f}.webp" alt="${t}"></button>`).join('');
+strip.onclick = e => { const b = e.target.closest('button'); if (!b) return; $('img', lb).src = $('img', b).src; $('img', lb).alt = $('p', lb).textContent = b.dataset.t; lb.showModal(); };
+lb.onclick = e => { if (e.target.tagName !== 'IMG') lb.close(); };
+$$('[data-go]').forEach(b => b.onclick = () => strip.scrollBy({ left: b.dataset.go * strip.clientWidth * .6, behavior: calm }));
+
+// 주소 복사
+$('#copy').onclick = async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText($('#addr').textContent); b.textContent = '복사했습니다'; }
+  catch { getSelection().selectAllChildren($('#addr')); b.textContent = '선택된 주소를 복사하세요'; }
+  setTimeout(() => b.textContent = '주소 복사', 2000);
+};
+}

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>선재오토캠핑장 | 인천 선재도 바다 앞 오토캠핑장</title>
+<meta name="claude:search" content="인천 선재도 바다 앞에 있는 선재오토캠핑장의 홈페이지입니다. 배치도에서 자리를 골라 크기와 차박 가능 여부를 보고, 요금과 이용규칙, 환불규정, 오시는 길을 확인한 뒤 예약창으로 이동합니다. 노란 자리 번호표와 바다 노을 사진이 중심인 디자인입니다.">
+<meta name="description" content="인천 옹진군 영흥면 선재도, 서해 바로 앞 오토캠핑장입니다. 주중 44,000원부터. 자리 배치도, 차박 가능 자리, 시설, 이용규칙을 확인하고 실시간으로 예약하세요.">
+<meta name="theme-color" content="#1f2b25">
+<meta property="og:type" content="website">
+<meta property="og:title" content="선재오토캠핑장">
+<meta property="og:description" content="인천 선재도, 바다 바로 앞 오토캠핑장">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Campground","name":"선재오토캠핑장","telephone":"+82-10-8663-0052","address":{"@type":"PostalAddress","addressCountry":"KR","addressRegion":"인천광역시","addressLocality":"옹진군 영흥면","streetAddress":"선재로186번길 86-47"},"geo":{"@type":"GeoCoordinates","latitude":37.249770,"longitude":126.526537},"checkinTime":"13:00","checkoutTime":"12:00","petsAllowed":false,"priceRange":"44,000원~55,000원"}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로가기</a>
+
+<header class="top" id="top">
+  <a class="logo" href="#top"><i>SJ</i>선재오토캠핑장</a>
+  <button class="burger" aria-expanded="false" aria-controls="nav">메뉴</button>
+  <nav id="nav">
+    <a href="#sites">자리 고르기</a><a href="#facilities">시설</a><a href="#guide">요금·이용안내</a><a href="#nearby">주변 여행지</a><a href="#way">오시는 길</a>
+    <a class="btn" data-book>실시간 예약</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero">
+  <picture><source media="(max-width:700px)" srcset="img/hero-m.webp"><img src="img/hero.webp" alt="해 질 무렵 선재오토캠핑장. 나무 사이로 텐트와 바다가 보인다" width="1920" height="1305" fetchpriority="high"></picture>
+  <div class="hero-in">
+    <h1>바다로 해가 지는<br>캠핑장</h1>
+    <p>인천 옹진군 선재도, 서해 바로 앞 오토캠핑장입니다. 텐트를 치고 앉아 바다 위 노을을 보세요.</p>
+    <div class="acts"><a class="btn big" data-book>실시간 예약</a><a class="btn big line" href="#sites">자리 먼저 보기</a></div>
+  </div>
+</section>
+
+<section class="facts" aria-label="기본 안내">
+  <dl>
+    <div><dt>입실</dt><dd>13:00~20:00</dd></div>
+    <div><dt>퇴실</dt><dd>다음 날 12:00</dd></div>
+    <div><dt>주중 1박</dt><dd><span data-price="weekday">44,000</span>원</dd></div>
+    <div><dt>금·토·공휴일 전날</dt><dd><span data-price="weekend">55,000</span>원</dd></div>
+  </dl>
+  <ul id="notices" aria-label="공지사항"></ul>
+</section>
+
+<section class="intro">
+  <img src="img/tent-sea.webp" alt="바다 바로 앞에 친 텐트와 멀리 보이는 섬" width="1263" height="947" loading="lazy">
+  <div>
+    <h2>텐트 문을 열면<br>바로 서해입니다</h2>
+    <p>선재오토캠핑장을 찾아 주셔서 진심으로 감사합니다. 저희는 서해를 마주 보는 자리에 2020년 11월 문을 연 오토캠핑장입니다.</p>
+    <p>나무 그늘 아래 자리를 잡고, 저녁이면 바다 위로 지는 해를 보면서 사랑하는 사람들과 오래 남을 시간을 보내시기 바랍니다.</p>
+  </div>
+</section>
+
+<section class="sites" id="sites">
+  <div class="wrap">
+    <div class="head">
+      <h2>자리 고르기</h2>
+      <p>캠핑장 나무에 걸린 번호표 그대로입니다. 번호를 누르면 크기와 이용 조건이 나옵니다.</p>
+    </div>
+    <div class="filters" role="group" aria-label="조건으로 찾기">
+      <button data-f="all" aria-pressed="true">전체</button><button data-f="car" aria-pressed="false">차박 가능</button><button data-f="roof" aria-pressed="false">루프탑 텐트 가능</button><button data-f="trailer" aria-pressed="false">트레일러 가능</button><button data-f="online" aria-pressed="false">온라인 예약 가능</button>
+    </div>
+    <div class="board">
+      <div class="map" id="map"></div>
+      <aside class="info" id="info" aria-live="polite"></aside>
+    </div>
+  </div>
+  <div class="sea"><span>캠핑장 앞 바다</span></div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="wrap head row"><h2>캠핑장 풍경</h2><div class="arrows"><button data-go="-1" aria-label="이전 사진">‹</button><button data-go="1" aria-label="다음 사진">›</button></div></div>
+  <div class="strip" id="strip" tabindex="0" aria-label="캠핑장 사진"></div>
+</section>
+
+<section class="fac wrap" id="facilities">
+  <div class="head"><h2>시설</h2><p>샤워실과 화장실은 남녀가 나누어져 있고, 개수대는 실내와 야외에 하나씩 있습니다.</p></div>
+  <div class="fac-grid">
+    <figure><img src="img/sink-in.webp" alt="스테인리스 싱크대 네 개와 전자레인지가 있는 실내 개수대" width="1265" height="844" loading="lazy"><figcaption><h3>실내 개수대</h3><p>추운 겨울에도 따뜻한 물이 나옵니다.</p></figcaption></figure>
+    <figure><img src="img/sink-out.webp" alt="지붕이 있는 야외 개수대" width="1265" height="844" loading="lazy"><figcaption><h3>야외 개수대</h3><p>실내 개수대와 먼 자리에서 가깝게 쓸 수 있도록 중간에 두었습니다.</p></figcaption></figure>
+    <figure><img src="img/shower.webp" alt="샤워기 네 개가 있는 샤워실" width="1265" height="844" loading="lazy"><figcaption><h3>샤워실</h3><p>한 번에 4명까지 쓸 수 있고 온수가 나옵니다.</p></figcaption></figure>
+    <figure><img src="img/toilet.webp" alt="칸막이와 세면대가 있는 화장실" width="1265" height="844" loading="lazy"><figcaption><h3>화장실</h3><p>청결을 가장 먼저 챙깁니다.</p></figcaption></figure>
+    <figure><img src="img/sandbox.webp" alt="나무 데크로 두른 모래놀이터와 장난감 중장비" width="1263" height="947" loading="lazy"><figcaption><h3>모래놀이터</h3><p>나무 데크로 두른 아이들 놀이 공간입니다.</p></figcaption></figure>
+  </div>
+</section>
+
+<section class="guide" id="guide">
+  <div class="wrap">
+    <div class="head"><h2>요금·이용안내</h2><p>규칙을 어기면 환불 없이 퇴실 조치되니, 예약 전에 꼭 읽어 주세요.</p></div>
+    <div class="g2">
+      <div>
+        <h3>요금 (1박)</h3>
+        <table><tbody>
+          <tr><th scope="row">주중 (일~목)</th><td><span data-price="weekday">44,000</span>원</td></tr>
+          <tr><th scope="row">금·토, 공휴일 전날</th><td><span data-price="weekend">55,000</span>원</td></tr>
+        </tbody></table>
+        <p class="note">A~D구역 요금이 같습니다. 날짜별 확정 요금은 예약창에서 확인해 주세요. 카드와 무통장 입금으로 결제할 수 있습니다.</p>
+      </div>
+      <div>
+        <h3>한 자리 기준</h3>
+        <ul class="plain">
+          <li><b>성인 2명과 소인 2명</b>까지. 다자녀 가족도 가능합니다.</li>
+          <li><b>텐트 1동, 차량 1대</b>까지.</li>
+          <li>전기는 <b>600W 이내</b>로 사용합니다.</li>
+          <li>방문객과 추가 인원은 받지 않으며, 적발되면 퇴실해야 합니다.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>예약 전에 확인할 것</h3>
+    <ul class="can">
+      <li class="no"><b>반려동물</b><span>입장할 수 없습니다. 등록된 시각장애인 안내견은 가능합니다.</span></li>
+      <li class="no"><b>카라반·캠핑카</b><span>입장할 수 없습니다.</span></li>
+      <li class="part"><b>차박</b><span>B3~B9, D1~D6은 안 됩니다.</span></li>
+      <li class="part"><b>트레일러</b><span>A구역만 가능합니다.</span></li>
+      <li class="part"><b>불 피우기</b><span>화로를 쓰는 숯불만, 지정된 장소에서 가능합니다.</span></li>
+      <li class="part"><b>흡연</b><span>자리에서는 안 되고 흡연장을 이용합니다.</span></li>
+    </ul>
+
+    <h3>취소와 환불</h3>
+    <div class="refund">
+      <div><span>8일 전까지</span><i style="--p:100%"></i><b>수수료 1,000원 공제 후 환불</b></div>
+      <div><span>7일 전</span><i style="--p:90%"></i><b>90%</b></div>
+      <div><span>4~6일 전</span><i style="--p:70%"></i><b>70%</b></div>
+      <div><span>3일 전</span><i style="--p:50%"></i><b>50%</b></div>
+      <div><span>2일 전</span><i style="--p:30%"></i><b>30%</b></div>
+      <div><span>1일 전, 당일</span><i style="--p:0%"></i><b>환불 불가</b></div>
+    </div>
+    <p class="note">천재지변으로 캠핑장을 운영할 수 없는 경우가 아니라면, 날씨나 개인 사정으로 취소해도 위 규정이 적용됩니다. 이전 예약 시스템에서 예약하신 분은 변경·취소를 전화(<a href="tel:010-8663-0052">010-8663-0052</a>)로 알려 주세요.</p>
+
+    <h3>전체 이용수칙</h3>
+    <p class="note">아래 사항을 위반해 환불 없이 강제 퇴장 조치되더라도 이의가 없음에 동의한 것으로 봅니다.</p>
+    <div class="rules">
+      <details><summary>입장과 퇴장</summary><ul><li>정해진 출입구로 들어와 반드시 관리사무실을 거쳐 안내에 따라 입장해 주세요.</li><li>예약자 본인 확인을 위해 신분증을 가져와 주세요.</li><li>예약자와 방문객이 다르면 입장할 수 없습니다. 친구, 지인, 친척 등 제3자는 입장과 환불이 모두 안 됩니다.</li><li>입장은 당일 13:00~20:00, 퇴장은 다음 날 12:00입니다.</li><li>이용 인원은 4인으로 제한합니다.</li><li>시설 사용료는 선불입니다.</li></ul></details>
+      <details><summary>자리 사용과 차량</summary><ul><li>배정된 자리를 사용하고, 취사와 야영은 지정된 곳에서만 할 수 있습니다.</li><li>차는 자리의 지정 주차장에 세워 주세요.</li><li>23:00부터 다음 날 07:00까지는 차량 출입과 이동을 삼가 주세요.</li><li>캠핑장 안에서는 서행하고 불필요한 운행은 자제해 주세요.</li></ul></details>
+      <details><summary>매너타임과 소음</summary><ul><li>매너타임은 22:30부터 다음 날 07:00까지입니다.</li><li>고성방가와 과도한 음주는 다른 이용객과 주민을 위해 자제해 주세요.</li></ul></details>
+      <details><summary>화재와 일산화탄소 사고 예방</summary><ul><li>지정된 장소가 아닌 곳에서는 불을 쓸 수 없습니다.</li><li>화로를 이용한 숯불만 가능하며, 주변 나무나 부산물을 모으면 절대 안 됩니다.</li><li>텐트 안에서 휴대용 가스난로, 석유난로, 간이화로 등을 켜고 자면 일산화탄소 중독 사고가 날 수 있으니 반드시 주의해 주세요.</li><li>텐트 입구에서 바비큐를 할 때도 일산화탄소가 안으로 들어가 중독 사고의 원인이 될 수 있습니다.</li></ul></details>
+      <details><summary>전기</summary><ul><li>한 자리에서 600W 이내로 사용합니다.</li><li>전기요, 장판, 전등 외에 전기히터, 그릴, 난로, 밥솥 같은 전열기구는 정전 우려가 있어 사용할 수 없습니다.</li></ul></details>
+      <details><summary>위생과 나무 보호</summary><ul><li>폐수는 반드시 지정된 곳에 버리고, 바닥에 버리지 마세요.</li><li>쓰레기는 지정된 장소에 분리 배출해 주세요.</li><li>나무에 로프를 묶는 것을 포함해 어떤 시설도 설치할 수 없습니다. 훼손하면 손해배상을 해야 합니다.</li></ul></details>
+      <details><summary>분실, 파손, 안전사고, 긴급 상황</summary><ul><li>소유물의 유실이나 피해는 캠핑장이 책임지지 않습니다.</li><li>이용자 과실로 시설이나 비품이 파손되거나 분실되면 비용을 청구합니다.</li><li>이용 중 본인 과실로 생긴 안전사고와 손해의 책임은 이용자에게 있습니다.</li><li>호우, 강풍 등으로 피난이 필요하면 관리자의 지시에 적극 협조해 주세요.</li></ul></details>
+    </div>
+  </div>
+</section>
+
+<section class="near wrap" id="nearby">
+  <div class="head"><h2>주변 여행지</h2><p>선재도는 대부도와 영흥도 사이에 있어 두 섬을 함께 둘러보기 좋습니다.</p></div>
+  <div class="near-grid">
+    <figure><img src="img/cheukdo.webp" alt="해 질 녘 섬 앞 모래사장" width="933" height="947" loading="lazy"><figcaption><h3>측도</h3><p>선재도와 이어진 작은 섬입니다. 물이 빠지면 바닷길이 열립니다.</p></figcaption></figure>
+    <figure><img src="img/simnipo.webp" alt="십리포해수욕장 백사장" width="1265" height="833" loading="lazy"><figcaption><h3>십리포해수욕장</h3><p>영흥도 북쪽 끝 해변. 수백 년 된 소사나무 숲이 그늘을 만듭니다.</p></figcaption></figure>
+    <figure><img src="img/nueseom.webp" alt="누에섬으로 가는 길과 풍력발전기" width="1029" height="907" loading="lazy"><figcaption><h3>누에섬</h3><p>썰물 때 탄도에서 이어지는 약 1km 길을 걸어 들어갑니다.</p></figcaption></figure>
+    <figure><img src="img/glass.webp" alt="유리섬박물관 건물과 마당" width="977" height="907" loading="lazy"><figcaption><h3>유리섬박물관</h3><p>대부도의 유리 조형 전시 공간. 갯벌과 일몰도 함께 봅니다.</p></figcaption></figure>
+    <figure><img src="img/daebudo.webp" alt="해안 산책 다리" width="983" height="907" loading="lazy"><figcaption><h3>대부도</h3><p>해솔길 걷기, 바다낚시, 갯벌체험을 한곳에서 할 수 있습니다.</p></figcaption></figure>
+  </div>
+  <p class="note">바닷길은 물때에 따라 닫힙니다. 측도와 누에섬은 출발 전에 물때를 꼭 확인하세요.</p>
+</section>
+
+<section class="way" id="way">
+  <img src="img/overview.webp" alt="언덕에서 내려다본 선재오토캠핑장과 바다" width="1197" height="797" loading="lazy">
+  <div>
+    <h2>오시는 길</h2>
+    <address id="addr">인천 옹진군 영흥면 <span>선재로186번길 86-47</span></address>
+    <p>예약 문의 <a class="tel" href="tel:010-8663-0052">010-8663-0052</a></p>
+    <div class="acts">
+      <a class="btn" href="https://map.naver.com/p/search/%EC%84%A0%EC%9E%AC%EC%98%A4%ED%86%A0%EC%BA%A0%ED%95%91%EC%9E%A5" target="_blank" rel="noopener">네이버 지도</a>
+      <a class="btn line" href="https://map.kakao.com/link/to/%EC%84%A0%EC%9E%AC%EC%98%A4%ED%86%A0%EC%BA%A0%ED%95%91%EC%9E%A5,37.249770,126.526537" target="_blank" rel="noopener">카카오맵 길찾기</a>
+      <button class="btn line" id="copy">주소 복사</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>선재오토캠핑장</strong>
+    <p>인천 옹진군 영흥면 선재로186번길 86-47<br>사업자등록번호 121-86-19213<br>전화 010-8663-0052</p>
+    <p>© 선재오토캠핑장</p>
+  </div>
+</footer>
+
+<div class="dock"><a href="tel:010-8663-0052">전화 문의</a><a class="y" data-book>실시간 예약</a></div>
+<dialog id="lb" aria-label="사진 크게 보기"><button>닫기</button><img alt=""><p></p></dialog>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
