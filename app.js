@@ -58,7 +58,7 @@ $('.filters').onclick = e => {
 pick('A3');
 
 // 풍경 사진
-const shots = [['night', '밤, 불 켜진 텐트들'], ['autumn-shore', '캠핑장 앞 바닷가 길'], ['zone-b7', 'B구역 나무 그늘'], ['seaside-road', '해 질 녘 바닷가 길'], ['sand-toy', '모래놀이터'], ['grove', '나무가 늘어선 자리'], ['willow', '나무 사이 자리'], ['zone-b5', '바다가 보이는 B5 주변']];
+const shots = [['night', '밤, 불 켜진 텐트들'], ['autumn-shore', '캠핑장 앞 바닷가 길'], ['zone-b7', 'B구역 나무 그늘'], ['seaside-road', '캠핑장 옆 바닷가 산책길'], ['sand-toy', '모래놀이터'], ['grove', '나무가 늘어선 자리'], ['willow', '나무 사이 자리'], ['zone-b5', '바다가 보이는 B5 주변']];
 const strip = $('#strip'), lb = $('#lb');
 strip.innerHTML = shots.map(([f, t]) => `<button data-t="${t}"><img src="img/${f}.webp" alt="${t}"></button>`).join('');
 strip.onclick = e => { const b = e.target.closest('button'); if (!b) return; $('img', lb).src = $('img', b).src; $('img', lb).alt = $('p', lb).textContent = b.dataset.t; lb.showModal(); };
