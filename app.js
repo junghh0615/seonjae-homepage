@@ -32,12 +32,20 @@ const site = id => ({ size: size(id), car: !noCar.includes(id), roof: roof.inclu
 const photo = { A: ['zone-a', 'A4 주변에서 본 A구역과 바다'], B: ['zone-b-sea', 'B8 앞에서 보이는 바다'], C: ['zone-c', 'C구역 입구와 나무 그늘'] };
 const all = { A: range('A', 0, 5), B: range('B', 1, 12), C: range('C', 1, 6), D: range('D', 1, 9) };
 // 전체 배치도 (한 장 그림). 좌표는 viewBox 기준이라 화면 크기에 맞춰 통째로 줄어듭니다.
-const tag = (id, x, y, w, h) => `<g class="s${C.phoneOnly.includes(id) ? ' ph' : ''}" data-id="${id}" role="button" tabindex="0" aria-pressed="false" aria-label="${id} 자리"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/><text x="${x + w / 2}" y="${y + h / 2 + 12}">${id}</text></g>`;
+// 주차 위치: l 왼쪽, r 오른쪽, t 위, b 아래 (기존 배치도 기준, B3은 차량 표시 없음)
+const cars = { l: 'C1 C3 C5 D1 D3 D5 B5 B7 B9', r: 'C2 C4 C6 D2 D4 D6 B4 B6 B8', t: 'A0 A1 A2 A3 B10 B11 B12', b: 'A4 A5 B1 B2 D7 D8 D9' };
+const spot = id => Object.keys(cars).find(k => cars[k].split(' ').includes(id));
+const car = (x, y) => `<g class="car" transform="translate(${x - 25} ${y - 13})"><path class="wh" d="M8 0h9v26H8zM33 0h9v26h-9z"/><rect class="bd" y="2" width="50" height="22" rx="7"/><path class="gl" d="M13 6q-3 7 0 14l5-2V8zM37 6q4 7 0 14l-6-2V8z"/></g>`;
+const tag = (id, x, y, w, h) => {
+  const p = spot(id), cx = x + w / 2, cy = y + h / 2;
+  const at = { l: [cx + 28, cy, x + 38, cy], r: [cx - 28, cy, x + w - 38, cy], t: [cx, cy + 20, cx, cy - 24], b: [cx, cy - 20, cx, cy + 24] }[p] || [cx, cy];
+  return `<g class="s${C.phoneOnly.includes(id) ? ' ph' : ''}" data-id="${id}" role="button" tabindex="0" aria-pressed="false" aria-label="${id} 자리"><rect class="bg" x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/>${p ? car(at[2], at[3]) : ''}<text x="${at[0]}" y="${at[1] + 12}">${id}</text></g>`;
+};
 const six = (ids, x, y) => ids.map((id, i) => tag(id, x, y + i * 55, 150, 50)).join('');
 const three = (ids, x, y, w = 100) => ids.map((id, i) => tag(id, x, y + i * 110, w, 105)).join('');
 const bld = (x, y, w, h, ...t) => `<rect class="bld" x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/>` + t.map((s, i) => `<text class="bt" x="${x + w / 2}" y="${y + h / 2 + 9 + (i - (t.length - 1) / 2) * 27}">${s}</text>`).join('');
 const fire = (...p) => p.map(([x, y]) => `<circle class="fire" cx="${x}" cy="${y}" r="8"/>`).join('');
-const rows = (x, y) => [0, 1, 2, 3, 4, 5].map(i => [x + 126, y + i * 55]);
+const rows = (x, y) => [0, 1, 2, 3, 4, 5].map(i => [x + 75, y + i * 55]);
 const side = (x, y, n = 3) => Array.from({ length: n }, (_, i) => [x, y + 52 + i * 110]);
 const txt = (x, y, t, c = '') => `<text class="lb ${c}" x="${x}" y="${y}">${t}</text>`;
 const arrow = (x, y) => `<path class="arr" d="M${x} ${y - 9}h44v-13l32 22-32 22v-13h-44z"/>`;
@@ -60,7 +68,7 @@ $('#map').innerHTML = `<svg viewBox="-75 0 1050 1075" role="group" aria-label="�
   <rect class="here" x="-70" y="900" width="76" height="42" rx="4"/><text class="ht" x="-32" y="930">입구</text>
   <path class="wave" d="M-75 1000${'q26 -30 52.5 0'.repeat(20)}V1075H-75Z"/><text class="seat" x="450" y="1050">캠핑장 앞 바다</text>
 </svg>
-<div class="key"><span><i></i>온라인 예약</span><span><i class="w"></i>전화 문의</span></div>
+<div class="key"><span><i></i>온라인 예약</span><span><i class="w"></i>전화 문의</span><span><svg class="kc" viewBox="0 0 50 26" aria-hidden="true">${car(25, 13)}</svg>주차 위치</span></div>
 <label class="find">번호로 찾기 <select id="find">${['A', 'B', 'C', 'D'].map(z => `<optgroup label="${z}구역">${all[z].map(i => `<option>${i}</option>`).join('')}</optgroup>`).join('')}</select></label>`;
 
 const pick = (id, move) => {

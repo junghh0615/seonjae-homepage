@@ -37,8 +37,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* 첫 화면 */
 .hero{position:relative;height:min(820px,calc(100svh - 68px));min-height:560px;color:#fff;overflow:hidden;background:#3c444c}
-.hero img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 100%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#141c22c7 0%,#141c2280 38%,#141c2200 66%)}
+.hero img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 60%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#141c22a6 0%,#141c2261 38%,#141c2200 66%)}
 .hero-in{position:relative;z-index:1;width:min(1240px,100% - 40px);margin:auto;padding-top:clamp(56px,11vh,120px)}
 h1{font-size:clamp(44px,6.6vw,88px);line-height:1.12;font-weight:800;letter-spacing:-.045em}
 .hero p{margin:22px 0 32px;max-width:25em;font-size:19px;font-weight:500}
@@ -74,16 +74,22 @@ h1{font-size:clamp(44px,6.6vw,88px);line-height:1.12;font-weight:800;letter-spac
 .rt{font-weight:700;font-size:30px;text-anchor:middle;fill:#fff;stroke:#77716e;stroke-width:22;paint-order:stroke}
 .lane{fill:none;stroke:#fff;stroke-width:4;stroke-dasharray:18 12}
 .s{cursor:pointer}
-.s rect{fill:var(--tag)}
+.s .bg{fill:var(--tag)}
 .s text{font:400 34px/1 Tag,sans-serif;text-anchor:middle;fill:var(--ink)}
-.s.ph rect{fill:#fff}
-.s:hover rect{fill:#ffe75c}
-.s.ph:hover rect{fill:#fff8d2}
+.s.ph .bg{fill:#fff}
+.s:hover .bg{fill:#ffe75c}
+.s.ph:hover .bg{fill:#fff8d2}
 .s.off{opacity:.24}
-.s[aria-pressed=true] rect{fill:var(--red)}
+.s[aria-pressed=true] .bg{fill:var(--red)}
 .s[aria-pressed=true] text{fill:#fff}
+.car .bd{fill:#46535c}
+.car .wh{fill:#1f2b25}
+.car .gl{fill:#dbe6ec}
+.s[aria-pressed=true] .bd{fill:#fff}
+.s[aria-pressed=true] .gl{fill:#46535c}
+.map .kc{display:inline-block;width:29px;height:15px;margin-right:7px;vertical-align:-2px}
 .s:focus{outline:none}
-.s:focus-visible rect{stroke:var(--ink);stroke-width:6}
+.s:focus-visible .bg{stroke:var(--ink);stroke-width:6}
 .map .bld{fill:#bdb5b1}
 .bt,.lb,.ht,.seat{font-weight:600;font-size:25px;text-anchor:middle;fill:var(--ink)}
 .lb{font-weight:500}
@@ -195,7 +201,7 @@ dialog p{padding-top:10px;text-align:center}
   body{font-size:16px;padding-bottom:58px}
   .hero{height:calc(100svh - 126px);max-height:720px}
   .hero::after{background:linear-gradient(#141c22b8,#141c2266 45%,#141c2200 70%)}
-  .hero img{object-position:55% 100%}
+  .hero img{object-position:50% 60%}
   .hero-in{padding-top:40px}
   .hero p{font-size:17px;margin:16px 0 22px}
   .btn.big{padding:0 20px;font-size:17px}
