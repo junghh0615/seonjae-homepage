@@ -34,7 +34,7 @@ const tag = (id, tall) => `<button class="s${tall ? ' tall' : ''}${C.phoneOnly.i
 const col = (ids, tall) => `<div class="col">${ids.map(i => tag(i, tall)).join('')}</div>`;
 const zone = (z, note, cols, tpl) => `<div class="zone"><h3>${z}구역 <small>${note}</small></h3><div class="cols" style="grid-template-columns:${tpl}">${cols}</div></div>`;
 $('#map').innerHTML =
-  zone('C', '13×5.5m', col(range('C', 1, 5)) + col(range('C', 6, 11)), '1fr 1fr') +
+  zone('C', '13×5.5m', col(range('C', 1, 6)), '1fr') +
   zone('D', '12×5.5m, 10×6m', col(range('D', 1, 6)) + col(range('D', 7, 9), 1), '1.3fr 1fr') +
   '<div class="road">캠핑장 안길</div>' +
   zone('A', '10×7m', `<div class="col">${tag('A0', 1)}<div class="bld">매점, 실내 개수대</div><div class="bld">샤워실, 화장실</div></div>` + col(range('A', 1, 3), 1) + `<div class="col"><div class="bld" style="min-height:78px">야외 개수대</div>${tag('A4', 1)}${tag('A5', 1)}</div>`, '1fr 1fr 1fr') +
