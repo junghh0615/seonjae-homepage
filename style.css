@@ -68,7 +68,11 @@ h1{font-size:clamp(44px,6.6vw,88px);line-height:1.12;font-weight:800;letter-spac
 .board{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:32px;align-items:start}
 .map svg{display:block;width:100%;height:auto}
 .lot{fill:#e9e5e2;stroke:#fff;stroke-width:5}
-.lane{fill:none;stroke:#fff;stroke-width:5;stroke-dasharray:18 12}
+.road{fill:none;stroke:#77716e;stroke-width:78;stroke-linejoin:round}
+.r2{stroke-width:58}
+.r3{stroke-width:24}
+.rt{font-weight:700;font-size:30px;text-anchor:middle;fill:#fff;stroke:#77716e;stroke-width:22;paint-order:stroke}
+.lane{fill:none;stroke:#fff;stroke-width:4;stroke-dasharray:18 12}
 .s{cursor:pointer}
 .s rect{fill:var(--tag)}
 .s text{font:400 34px/1 Tag,sans-serif;text-anchor:middle;fill:var(--ink)}
@@ -88,7 +92,8 @@ h1{font-size:clamp(44px,6.6vw,88px);line-height:1.12;font-weight:800;letter-spac
 .lb.b{font-weight:700}
 .lb.red{fill:#a92820;font-weight:700}
 .fire{fill:var(--red);stroke:#fff;stroke-width:2;pointer-events:none}
-.arr,.here{fill:var(--red)}
+.arr{fill:#fff;stroke:#77716e;stroke-width:12;paint-order:stroke}
+.here{fill:var(--red)}
 .ht{fill:#fff;font-weight:700}
 .wave{fill:var(--sea)}
 .seat{font-size:32px;font-weight:700}
@@ -234,3 +239,8 @@ dialog p{padding-top:10px;text-align:center}
   .dock .y{background:var(--tag);color:var(--ink)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* PC: 배치도 전체(바다까지)가 한 화면에 들어오도록 */
+@media (min-width:1021px){
+  .map{width:min(100%,max(640px,calc((100vh - 200px)*.977)));justify-self:center}
+}

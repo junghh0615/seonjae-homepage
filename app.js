@@ -42,14 +42,16 @@ const side = (x, y, n = 3) => Array.from({ length: n }, (_, i) => [x, y + 52 + i
 const txt = (x, y, t, c = '') => `<text class="lb ${c}" x="${x}" y="${y}">${t}</text>`;
 const arrow = (x, y) => `<path class="arr" d="M${x} ${y - 9}h44v-13l32 22-32 22v-13h-44z"/>`;
 $('#map').innerHTML = `<svg viewBox="-75 0 1050 1075" role="group" aria-label="선재오토캠핑장 전체 배치도">
+  <path class="road" d="M-42 925L25 480H975"/><path class="road r2" d="M592 66V480"/><path class="road r3" d="M485 480V890"/>
+  <path class="lane" d="M-38 890L25 480H975 M592 70V440 M485 524V890"/>
   <path class="lot" d="M330 78H560V436H230Z M625 78H948V436H625Z M70 524H470V882H15Z M500 524H948V882H500Z"/>
-  <path class="lane" d="M-38 890L25 480H960 M592 70V440 M485 520V890"/>
+
   ${txt(455, 32, 'C구역', 'z')}${txt(455, 64, '13×5.5m')}${txt(720, 32, 'D구역', 'z')}${txt(720, 64, '12×5.5m')}${txt(875, 64, '10×6m')}
   ${txt(-60, 60, '차박 불가', 'l red')}${txt(-60, 94, 'B3~B9, D1~D6', 'l')}
   ${txt(-60, 150, '루프탑 텐트 가능', 'l b')}${txt(-60, 184, 'A구역 전체', 'l')}${txt(-60, 216, 'B10~B12, D7~D9', 'l')}
   <circle class="fire" cx="-50" cy="264" r="8"/>${txt(-32, 273, '소화기', 'l')}
   ${six(range('C', 1, 6), 380, 95)}${six(range('D', 1, 6), 645, 95)}${three(range('D', 7, 9), 825, 95)}
-  ${arrow(180, 480)}${arrow(700, 480)}
+  ${arrow(180, 480)}${arrow(700, 480)}<text class="rt" x="480" y="491">도로</text>
   ${tag('A0', 130, 540, 100, 105)}${three(range('A', 1, 3), 245, 540)}${bld(360, 540, 100, 105, '야외', '개수대')}${tag('A4', 360, 650, 100, 105)}${tag('A5', 360, 760, 100, 105)}
   ${bld(50, 700, 88, 80, '매점')}${bld(142, 700, 88, 80, '실내', '개수대')}${bld(50, 784, 88, 80, '샤워실')}${bld(142, 784, 88, 80, '화장실')}
   ${three(range('B', 1, 3), 515, 540)}${six(range('B', 4, 9), 645, 540)}${three(range('B', 10, 12), 825, 540)}
